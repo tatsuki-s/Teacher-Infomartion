@@ -29,7 +29,7 @@ const tabs = computed(() => [
             <img v-if="teacher.photo" :src="teacher.photo" alt="" />
           </div>
           <div class="p-text">
-            <div class="p-kana">{{ teacher.famKana }}　{{ teacher.givenKana }}</div>
+            <div class="p-kana">{{ teacher.famKana }} {{ teacher.givenKana }}</div>
             <h1 class="p-name">{{ teacher.family }} {{ teacher.given }}</h1>
             <div class="p-info">
               <div><span class="l">生年月日</span>：{{ teacher.birth }}</div>
