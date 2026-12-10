@@ -1,7 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { teachers } from '../data/teachers.js'
+// import { teachers } from '../data/teachers.js'
+
+
+const teachers = ["aaa","aaaa"]
 
 const route = useRoute()
 const teacher = computed(() => teachers.find((t) => t.id === route.params.id))
