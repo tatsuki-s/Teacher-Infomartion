@@ -27,7 +27,6 @@ const list = [
 
 <template>
   <div class="career-page">
-    <h1>経歴紹介ページ</h1>
 
     <table>
       <!-- 見出し部分（固定） -->
