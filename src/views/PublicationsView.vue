@@ -1,19 +1,21 @@
 <template>
   <div class="page">
-    <p class="small">PUBLICATIONS</p>
-    <h1>出版物</h1>
 
     <div class="publication">
-      <p class="year">2025年</p>
-      <h2></h2>
-      <p>研究内容を紹介した資料</p>
 
-      <a
-       
-      >
-        出版物を見る
-      </a>
+      <div class="header">
+        <h2>出版物のタイトル</h2>
+        <div class="publication-image">
+          <img/>
+        </div>
+      </div>
+
+      <div class="description">
+        <p>ここに出版物の詳しい内容を書く。</p>
+      </div>
+
     </div>
+
   </div>
 </template>
 
@@ -29,39 +31,45 @@
   font-family: sans-serif;
 }
 
-.small {
-  font-size: 11px;
-}
-
-h1 {
-  padding-bottom: 15px;
-  border-bottom: 1px solid #6c897d;
-  font-size: 26px;
-}
-
 .publication {
-  margin-top: 25px;
-  padding: 20px;
+  margin-bottom: 25px;
+  padding: 25px;
   background: #e9efe5;
 }
 
-.year {
-  font-size: 12px;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 15px;
 }
 
 h2 {
-  font-size: 18px;
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.publication-image {
+  width: 150px;
+  height: 180px;
+  background: #fbfaf6;
+  border: 1px solid #6c897d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+
+.description {
+  background: #fbfaf6;
+  padding: 15px;
+  min-height: 100px;
 }
 
 p {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.8;
-}
-
-a {
-  display: inline-block;
-  margin-top: 10px;
-  color: #29433d;
-  font-size: 13px;
 }
 </style>
