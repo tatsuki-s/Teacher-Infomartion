@@ -5,8 +5,7 @@ import { computed } from 'vue'
 const route = useRoute()
 
 const navItems = [
-  { number: '01', label: '一覧', to: '/' },
-  { number: '02', label: 'コメント', to: '/comments' },
+  { number: '', label: '一覧', to: '/' },
 ]
 
 const isActive = (path: string) => {
@@ -59,7 +58,6 @@ const pageTitle = computed(() => {
       <div class="footer-inner">
         <p class="created-by">Created by 教員研究所</p>
         <div class="footer-links">
-          <a href="/test" class="footer-link">testlink <span aria-hidden="true">↗</span></a>
           <a href="https://www.ichinoseki.ac.jp/" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="一関高専公式サイト">
             一関高専 <span aria-hidden="true">↗</span>
           </a>
@@ -103,17 +101,20 @@ a {
 </style>
 
 <style scoped>
+
+/* #site-shellの背景色 */
 .site-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: #fcf9e9;
 }
 
+/* #headerの線 */
 .site-header {
   flex: 0 0 auto;
   height: 96px;
-  border-bottom: 1px solid #dfdfdc;
+  border-bottom: 1px solid #cfcbb1;
   margin: 0 32px;
 }
 
@@ -139,6 +140,7 @@ a {
   font-family: "Yuji Syuku", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   font-size: 30px;
   font-weight: 900;
+  color: #414141;
   letter-spacing: -0.14em;
   transform: scaleX(0.94);
   transform-origin: left center;
@@ -147,7 +149,7 @@ a {
 .brand-subtitle {
   margin-top: 4px;
   margin-left: 1px;
-  color: #565656;
+  color: #6f6f6f;
   font-size: 7px;
   letter-spacing: 0.32em;
 }
@@ -179,13 +181,13 @@ a {
   bottom: 17px;
   width: 0;
   height: 1px;
-  background: #b4a9db;
+  background: #a96868;
   transform: translateX(-50%);
   transition: width 180ms ease;
 }
 
 .nav-link.is-active {
-  color: #8e7b7b;
+  color: #a96868;
 }
 
 .nav-link.is-active::after {
@@ -198,7 +200,7 @@ a {
 }
 
 .nav-link.is-active .nav-number {
-  color: #b06376;
+  color: #a96868;
 }
 
 .site-main {
@@ -208,17 +210,19 @@ a {
   flex-direction: column;
 }
 
+/* #footerの線 */
+
 .site-footer {
   flex: 0 0 auto;
   height: 78px;
-  border-top: 1px solid #dfdfdc;
+  border-top: 1px solid #cfcbb1;
   margin: 0 32px;
 }
 
 .created-by {
   margin: 0;
   color: #8a8a8a;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.02em;
 }
 
