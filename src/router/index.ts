@@ -18,6 +18,13 @@ const router = createRouter({
       props: true,
       children: [
         {
+          // 概要ページ
+          path: '',
+          name: 'teacher-top',
+          component: () => import('../views/ArticleView.vue'),
+          props: true
+        },
+        {
           // 経歴紹介ページ
           path: 'career',
           name: 'teacher-career',
