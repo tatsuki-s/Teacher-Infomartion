@@ -34,7 +34,8 @@ const tabDefs = [
 const tabs = computed(() =>
   tabDefs.map((t) => ({
     name: t.name,
-    to: { path: t.path, query: t.type ? { id: id.value, type: t.type } : { id: id.value } },
+    // to: { path: t.path, query: t.type ? { id: id.value, type: t.type } : { id: id.value } },
+    to: `/${route.params.id}${t.path}`,
     // 同じ /article でも、type が同じタブだけを選択中にする
     active: route.path === t.path && (!t.type || route.query.type === t.type),
   })),
