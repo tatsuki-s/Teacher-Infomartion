@@ -22,7 +22,6 @@ const route = useRoute()
 const id = computed(() => String(route.query.id ?? '1'))
 const teacher = computed(() => teachers.find((t) => t.id === id.value))
 
-// タブ。type は ArticleView に渡す「記事の種類」(仮の名前。実際の値に合わせて書き換える)
 const tabDefs = [
   { name: '概要', path: '' },
   { name: '経歴', path: '/career' },
@@ -32,12 +31,13 @@ const tabDefs = [
   { name: '部活動', path: '/club' },
   { name: 'コメント', path: '/comments' },
 ]
+console.log(route.path.split('/')[2])
 const tabs = computed(() =>
   tabDefs.map((t) => ({
     name: t.name,
     to: `/${route.params.id}${t.path}`,
     // 同じ /article でも、type が同じタブだけを選択中にする
-    active: route.path === t.path && (!t.type || route.query.type === t.type),
+    active: `/${route.path.split('/')[2]}` === t.path || (t.path === '' && route.path.split('/')[2] === undefined),
   })),
 )
 </script>
