@@ -18,7 +18,7 @@ const teachers = Array.from({ length: 12 }, (_, i) => ({
       <RouterLink
         v-for="t in teachers"
         :key="t.id"
-        to="/teacher-top"
+        :to="t.id"
         class="card"
       >
         <div class="c-in">
