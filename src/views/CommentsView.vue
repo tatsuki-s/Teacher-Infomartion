@@ -3,98 +3,50 @@
 const comments = [
   {
     name: "haru",
-    handle: "@haru_days",
     date: "2025.05.24",
     text: "何もしない時間にも、ちゃんと意味があるんですね。\n休日まで予定で埋めていた自分に、少し立ち止まるきっかけをくれました。\n今週末はコーヒーを淹れて、ただ窓の外を眺めてみようと思います。",
-    avatar: "https://placehold.co/80x80/d8d5cc/555555?text=haru",
-    likes: 24
+    avatar: "https://placehold.co/80x80/d8d5cc/555555?text=haru"
   },
   {
     name: "山本 しおり",
-    handle: "@shiori_y",
     date: "2025.05.23",
     text: "「余白をつくる」という考え方が好きです。\n何かを足すのではなく、引いてみる。暮らしだけでなく、仕事にも通じる気がしました。何度も読み返したくなる記事でした。",
-    avatar: "https://placehold.co/80x80/e2dcd0/555555?text=shiori",
-    likes: 18
+    avatar: "https://placehold.co/80x80/e2dcd0/555555?text=shiori"
   },
   {
     name: "mori",
-    handle: "@mori_to_asa",
     date: "2025.05.22",
     text: "朝の10分を、自分のために。\n記事を読んでから、起きてすぐスマホを見るのをやめてみました。\nそれだけなのに、一日のはじまりが少し穏やかになりました。",
-    avatar: "https://placehold.co/80x80/cdd6cd/555555?text=mori",
-    likes: 32
+    avatar: "https://placehold.co/80x80/cdd6cd/555555?text=mori"
   },
   {
     name: "たなか",
-    handle: "@tanaka_",
     date: "2025.05.21",
     text: "頑張らない日があってもいい。\nそんなふうに言ってもらえた気がして、肩の力が抜けました。\nやさしい言葉をありがとうございます。",
-    avatar: "https://placehold.co/80x80/e5d8c5/555555?text=tanaka",
-    likes: 12
+    avatar: "https://placehold.co/80x80/e5d8c5/555555?text=tanaka"
   },
   {
     name: "natsumi",
-    handle: "@natsu_walk",
     date: "2025.05.20",
     text: "散歩の途中に、いつもと違う道へ。\n目的を決めずに歩いたら、近所に小さな花屋さんを見つけました。\n余白があると、見える景色も変わるんですね。",
-    avatar: "https://placehold.co/80x80/d5dcd0/555555?text=natsumi",
-    likes: 21
+    avatar: "https://placehold.co/80x80/d5dcd0/555555?text=natsumi"
   },
   {
     name: "小林 ゆう",
-    handle: "@yu_kobayashi",
     date: "2025.05.19",
     text: "忙しい友人にも、そっと届けたい記事。\n「休むこと」と「立ち止まること」は違うのかもしれない。\n読み終わったあとも、そんなことをゆっくり考えています。",
-    avatar: "https://placehold.co/80x80/cfd5c9/555555?text=yu",
-    likes: 9
+    avatar: "https://placehold.co/80x80/cfd5c9/555555?text=yu"
   }
 ]
 </script>
+
 <template>
-
-
-
-  <!-- メインコンテンツ -->
   <div class="main-container">
-    
-    <!-- ページタイトルエリア -->
-    <section class="page-header">
-      <p class="breadcrumb">教員研究所</p>
-      <div class="title-wrapper">
-        <h1 class="page-title">各所からのコメント</h1>
-        <span class="badge-count">06</span>
-      </div>
-      <p class="page-lead">
-        当サイトの教員紹介について、<br>
-        読者のみなさんから届いた言葉をご紹介します。
-      </p>
-    </section>
 
-    <!-- 2カラムコンテンツエリア -->
     <div class="content-grid">
-      
-      <!-- 左サイドバー -->
-      <aside class="sidebar">
-        <div class="sidebar-block">
-          <article class="related-article">
-            <h3 class="article-title">
-              <a href="#">※これらのコメントはすべて<br>  実在しない人物のものです<br></a>
-            </h3>
-          </article>
-        </div>
 
-        <div class="sidebar-block">
-          <h2 class="sidebar-heading">ひとこと、編集者から</h2>
-          <p class="editorial-note">
-           この部分が余って何を書くか迷ったので、編集者からのひとことを入れておきます。<br>
-           <br><br><br><br><br><br><br><br><br>うんち★
-          </p>
-        </div>
-      </aside>
-
-      <!-- 右メイン：コメント一覧 -->
       <section class="comments-section">
+
         <div class="comments-header">
           <h2 class="comments-title">この記事に寄せられた声</h2>
           <span class="comments-total">6 COMMENTS</span>
@@ -106,47 +58,37 @@ const comments = [
           <article
             class="comment-card"
             v-for="comment in comments"
-            :key="comment.handle"
+            :key="comment.name"
           >
             <img
               :src="comment.avatar"
               :alt="comment.name"
               class="user-avatar"
             >
+
             <div class="comment-body">
+
               <div class="comment-meta">
-                <div class="user-info">
-                  <span class="user-name">{{ comment.name }}</span>
-                  <span class="user-handle">{{ comment.handle }}</span>
-                </div>
+                <span class="user-name">{{ comment.name }}</span>
                 <time class="comment-date">{{ comment.date }}</time>
               </div>
+
               <p class="comment-text">{{ comment.text }}</p>
-              <button type="button" class="like-button" aria-label="いいね">
-                <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-                <span>{{ comment.likes }}</span>
-              </button>
+
             </div>
           </article>
 
         </div>
 
-        <!-- リスト末尾のメッセージ -->
-        <div class="comments-footer">
-          <p>ここまで、6つの声をお届けしました。</p>
-        </div>
 
       </section>
     </div>
-</div>
-
+  </div>
 </template>
+
 <style scoped>
-/* =========================================
-   変数・基本設定
-========================================= */
+
+/* 基本設定 */
 :root {
   --bg-color: #f8f7f3;
   --card-bg: #ffffff;
@@ -154,9 +96,8 @@ const comments = [
   --text-sub: #6e736e;
   --text-muted: #989c98;
   --accent-green: #58725a;
-  --badge-bg: #e1e6de;
   --border-color: #e6e4dd;
-  
+
   --font-serif: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
   --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -167,6 +108,7 @@ const comments = [
   padding: 0;
 }
 
+/* ページ全体 */
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
@@ -175,203 +117,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-a:hover {
-  opacity: 0.7;
-}
-
-ul {
-  list-style: none;
-}
-
-/* =========================================
-   ヘッダー
-========================================= */
-.site-header {
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-color);
-}
-
-.header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.site-logo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.logo-main {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-.logo-sub {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--text-sub);
-}
-
-.site-nav ul {
-  display: flex;
-  gap: 36px;
-}
-
-.site-nav a {
-  font-size: 13px;
-  color: var(--text-sub);
-  letter-spacing: 0.05em;
-}
-
-.site-nav a.is-active {
-  color: var(--accent-green);
-  font-weight: 500;
-}
-
-.header-tagline {
-  font-size: 11px;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-}
-
-/* =========================================
-   メインコンテナ & ページタイトル
-========================================= */
+/* メインコンテナ */
 .main-container {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 72px 32px 100px;
 }
 
-.page-header {
-  margin-bottom: 64px;
-}
-
-.breadcrumb {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--accent-green);
-  margin-bottom: 16px;
-}
-
-.title-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.page-title {
-  font-family: var(--font-serif);
-  font-size: 36px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-}
-
-.badge-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--badge-bg);
-  color: var(--accent-green);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 3px 11px;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
-}
-
-.page-lead {
-  font-size: 14px;
-  color: var(--text-sub);
-  line-height: 2;
-  letter-spacing: 0.04em;
-}
-
-/* =========================================
-   2カラムレイアウト
-========================================= */
+/* コメント一覧を中央に配置 */
 .content-grid {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 64px;
-  align-items: start;
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
-/* =========================================
-   左サイドバー
-========================================= */
-.sidebar {
-  position: sticky;
-  top: 40px;
+/* コメント一覧の横幅 */
+.comments-section {
+  width: 100%;
+  max-width: 750px;
 }
 
-.sidebar-block {
-  border-top: 1px solid var(--border-color);
-  padding-top: 20px;
-  margin-bottom: 44px;
-}
-
-.sidebar-heading {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent-green);
-  letter-spacing: 0.08em;
-  margin-bottom: 20px;
-}
-
-.article-category {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.article-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.65;
-  margin-bottom: 14px;
-  letter-spacing: 0.04em;
-}
-
-.article-excerpt {
-  font-size: 12px;
-  color: var(--text-sub);
-  line-height: 1.85;
-  margin-bottom: 16px;
-}
-
-.article-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-}
-
-.editorial-note {
-  font-size: 12px;
-  color: var(--text-sub);
-  line-height: 1.9;
-}
-
-/* =========================================
-   右メイン：コメント一覧
-========================================= */
+/* コメント一覧の見出し */
 .comments-header {
   display: flex;
   justify-content: space-between;
@@ -392,6 +158,7 @@ ul {
   letter-spacing: 0.1em;
 }
 
+/* コメントリスト */
 .comments-list {
   display: flex;
   flex-direction: column;
@@ -409,6 +176,7 @@ ul {
   align-items: flex-start;
 }
 
+/* ユーザーアイコン */
 .user-avatar {
   width: 44px;
   height: 44px;
@@ -417,21 +185,18 @@ ul {
   flex-shrink: 0;
 }
 
+/* コメント本文 */
 .comment-body {
   flex: 1;
+  min-width: 0;
 }
 
+/* ユーザー名と日付 */
 .comment-meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 12px;
-}
-
-.user-info {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
 }
 
 .user-name {
@@ -440,46 +205,18 @@ ul {
   color: var(--text-main);
 }
 
-.user-handle {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
 .comment-date {
   font-size: 11px;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
+/* コメント文章 */
 .comment-text {
   white-space: pre-line;
   font-size: 14px;
   color: var(--text-main);
   line-height: 1.95;
-  margin-bottom: 18px;
-}
-
-.like-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.2s ease;
-}
-
-.like-button:hover {
-  color: var(--accent-green);
-}
-
-.heart-icon {
-  width: 15px;
-  height: 15px;
 }
 
 /* リスト末尾 */
@@ -496,70 +233,15 @@ ul {
   letter-spacing: 0.06em;
 }
 
-/* =========================================
-   フッター
-========================================= */
-.site-footer {
-  border-top: 1px solid var(--border-color);
-  background-color: var(--bg-color);
-}
-
-.footer-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 28px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-brand {
-  font-size: 12px;
-  color: var(--text-sub);
-  letter-spacing: 0.06em;
-}
-
-.copyright {
-  font-size: 11px;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-}
-
-/* =========================================
-   レスポンシブ対応（タブレット・スマホ）
-========================================= */
-@media (max-width: 820px) {
-  .header-tagline {
-    display: none;
-  }
-
-  .content-grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .sidebar {
-    position: static;
-  }
-}
-
+/* スマホ対応 */
 @media (max-width: 560px) {
-  .header-inner {
-    flex-direction: column;
-    gap: 16px;
-    padding: 20px 20px;
-  }
 
   .main-container {
-    padding: 48px 20px 72px;
-  }
-
-  .page-title {
-    font-size: 28px;
+    padding: 48px 16px 72px;
   }
 
   .comment-card {
-    padding: 22px 20px;
+    padding: 22px 16px;
     gap: 14px;
   }
 
@@ -573,10 +255,6 @@ ul {
     gap: 2px;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    gap: 12px;
-    text-align: center;
-  }
 }
+
 </style>
