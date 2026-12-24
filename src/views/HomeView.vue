@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import teacherData from '../data/teachers.json'
+import teachersData from '../data/teachers.json'
 
-const teachers = teacherData
+const teachers = teachersData
 
 </script>
 
