@@ -21,7 +21,6 @@ const tabDefs = [
   { name: '部活動', path: '/club' },
   { name: 'コメント', path: '/comments' },
 ]
-console.log(route.path.split('/')[2])
 const tabs = computed(() =>
   tabDefs.map((t) => ({
     name: t.name,
