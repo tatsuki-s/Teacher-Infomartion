@@ -1,15 +1,8 @@
 <script setup lang="ts">
-// import { teachers } from '../data/teachers'
+import teacherData from '../data/teachers.json'
 
-// 仮:データのファイルができるまでの仮置き(人数を変えるときは 12 を書き換える)
-const teachers = Array.from({ length: 12 }, (_, i) => ({
-  id: String(i + 1),
-  family: '苗字',
-  given: '名前',
-  famKana: 'みょうじ',
-  givenKana: 'なまえ',
-  photo: '',
-}))
+const teachers = teacherData
+
 </script>
 
 <template>
@@ -23,7 +16,7 @@ const teachers = Array.from({ length: 12 }, (_, i) => ({
       >
         <div class="c-in">
           <div class="c-photo">
-            <img v-if="t.photo" :src="t.photo" alt="" />
+            <img v-if="t.photo" :src="t.photo" :alt="t.family" />
             <template v-else>写真</template>
           </div>
           <div class="c-kana">{{ t.famKana }} {{ t.givenKana }}</div>
