@@ -1,25 +1,12 @@
+<script setup lang="ts">
+import MarkdownIt from "markdown-it";
+
+const md = new MarkdownIt();
+const html = md.render("# 見出し\n\n**太字**と[リンク](https://example.com)");
+</script>
 <template>
-  <div class="page">
-    <div class="section">
-      <h2>01 研究</h2>
-      <p>研究テーマ</p>
-      <p class="blank"></p>
-      <p>取り組んでいること</p>
-      <p class="text"></p>
-    </div>
-
-    <div class="section">
-      <h2>趣味</h2>
-      <p>好きなこと・休日の過ごし方</p>
-      <p class="text"></p>
-    </div>
-
-    <div class="message">
-      <h2>03 本人から</h2>
-      <p class="text"></p>
-    </div>
-    
-  </div>
+ <div v-html="html"></div>
+ 
 </template>
 
 <style scoped>
