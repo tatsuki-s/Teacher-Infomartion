@@ -65,7 +65,7 @@ const tabs = computed(() =>
 
         <!-- 選んだタブのページ(経歴・コメントなど)だけが、ここで入れ替わります -->
         <div class="panel">
-          <RouterView :key="route.fullPath" />
+          <RouterView :key="route.fullPath" :teacherData="teacher" />
         </div>
       </div>
     </div>

@@ -1,28 +1,11 @@
-
 <script setup>
+const props = defineProps({
+  teacherData: {
+    type: Object
+  },
+})
 // 年表のデータ
-const list = [
-  {
-    time: "2009",
-    old: "0才",
-    description: "誕生"
-  },
-{
-    time: "2009",
-    old: "3か月",
-    description: "大地を踏みしめる"
-  },
-  {
-    time: "2026",
-    old: "17才",
-    description: "目覚める"
-  },
-      {
-    time: "2026",
-    old: "17才",
-    description: "道交法で追われる身となる"
-  },
-]
+const list = props.teacherData?.timeline || []
 </script>
 
 <template>

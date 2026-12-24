@@ -8,6 +8,28 @@
     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Fukuzawa_Yukichi_1891.jpg/500px-Fukuzawa_Yukichi_1891.jpg?utm_source=ja.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "birth": "1835-01-10",
     "likes": "金",
-    "dislikes": "身分制度"
+    "dislikes": "身分制度",
+    "timeline": [
+      {
+        "time": "1835",
+        "old": "0才",
+        "description": "誕生"
+      },
+      {
+        "time": "1835",
+        "old": "3か月",
+        "description": "大地を踏みしめる"
+      },
+      {
+        "time": "1840",
+        "old": "17才",
+        "description": "江戸に出て蘭学を学ぶ"
+      },
+      {
+        "time": "1854",
+        "old": "30才",
+        "description": "オランダ語を学ぶ"
+      }
+    ]
   }
 ]
