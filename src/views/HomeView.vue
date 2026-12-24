@@ -11,7 +11,7 @@ const teachers = teacherData
       <RouterLink
         v-for="t in teachers"
         :key="t.id"
-        :to="t.id"
+        :to=t.id.toString()
         class="card"
       >
         <div class="c-in">
