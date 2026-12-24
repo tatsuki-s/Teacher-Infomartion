@@ -1,26 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-// import { teachers } from '../data/teachers'
+import teacherData from '../data/teachers.json'
 
 // 仮:データのファイルができるまでの仮置き
-const teachers = [1, 2, 3, 4, 5, 6].map((n) => ({
-  id: String(n),
-  family: '苗字',
-  given: '名前',
-  famKana: 'みょうじ',
-  givenKana: 'なまえ',
-  photo: '',
-  birth: '1111年11月11日',
-  likes: 'aaa',
-  dislikes: 'aaaa',
-}))
+const teachers = teacherData
 
 const route = useRoute()
 
 // 誰のページか:アドレスの ?id=1 から取る。なければ1人目
-const id = computed(() => String(route.query.id ?? '1'))
-const teacher = computed(() => teachers.find((t) => t.id === id.value))
+const id = computed(() => String(route.params.id ?? '0'))
+const teacher = computed(() => teachers.find((t) => t.id.toString() === id.value))
 
 const tabDefs = [
   { name: '概要', path: '' },
@@ -48,7 +38,7 @@ const tabs = computed(() =>
       <div class="p-in">
         <section class="top">
           <div class="p-photo">
-            <img v-if="teacher.photo" :src="teacher.photo" alt="" />
+            <img v-if="teacher.photo" :src="teacher.photo" :alt="teacher.family" />
           </div>
           <div class="p-text">
             <div class="p-kana">{{ teacher.famKana }} {{ teacher.givenKana }}</div>
